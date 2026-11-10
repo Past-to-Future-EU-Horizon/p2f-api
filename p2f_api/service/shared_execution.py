@@ -61,7 +61,7 @@ def get(
             result = remove_table_metadata(result)
             logger.debug(f"SHARED EXECUTION COLUMNS: {result.columns}")
             file_object = StringIO()
-            result = result.to_parquet(file_object)
+            result = result.to_csv(file_object)
             return Response(content=file_object.getvalue(),
                             media_type=output_format)
 
