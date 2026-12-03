@@ -44,6 +44,7 @@ Repository = "https://github.com/Past-to-Future-EU-Horizon/p2f-api.git"
 
 [dependency-groups]
 dev = [
+    "alembic>=1.20.1",
     "docker>=7.2.0",
     "ruff>=0.17.1",
     "ty>=0.0.90",

@@ -112,14 +112,6 @@ p2f_api = client.containers.run(image=p2f_api_image,
                                 # hostname="p2f-api", 
                                 environment=p2f_environments)
 
-# print("Starting a 5 second sleep to let the API get started")
-# sleep(5) # Let the API get started
-
-# DUMP startup logging issues
-# sleep(1)
-# with open(f"tests/test_apilogs_{test_run_id}_STARTUPDUMP.txt", "w") as f:
-#     f.write(p2f_api.logs().decode("utf8"))
-
 print(f"----- {test_run_id} STARTING -----------------")
 
 def get_logs_cmd(container=p2f_api):

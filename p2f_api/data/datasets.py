@@ -29,7 +29,9 @@ class datasets(baseSQL):
     dataset_id: Mapped[UUID] = mapped_column(
         Uuid, unique=True, nullable=False, default=func.gen_random_uuid()
     )
+    parent_dataset_id: Mapped[UUID] = mapped_column(Uuid, nullable=True, default=None)
     doi: Mapped[str] = mapped_column(Text, index=True, unique=False)
+    url: Mapped[str] = mapped_column(Text, nullable=True)
     title: Mapped[str] = mapped_column(Text, index=True)
     sub_dataset_name: Mapped[str] = mapped_column(Text, nullable=True)
     publication_date: Mapped[date] = mapped_column(Date)
