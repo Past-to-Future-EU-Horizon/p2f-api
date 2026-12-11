@@ -4,11 +4,12 @@ from typing import Optional, List, Annotated
 from inspect import stack
 
 # Third Party Libraries
-from fastapi import Body, APIRouter, Depends
+from fastapi import Body, APIRouter, Request
 
 from p2f_api.apilogs import logger, fa
 from ..service import harm_age
 from .temp_accounts import combined_auth, api_token_annotation
+from web.response_models import json_and_table
 from p2f_pydantic.harm_age import HARM_Rec_Age
 
 tag_name = "HARM Age"
@@ -28,18 +29,21 @@ HARM Ages have the following attributes:
 * age_older : the more older estimate of the age if the age includes a confidence interval. [Optional]"""}
 
 # List
-@router.get("/", operation_id="age-list")
+@router.get("/", operation_id="age-list", responses=json_and_table)
 def list_harm_ages(
     auth: api_token_annotation,
+    req: Request,
     recent_year_search: Optional[int] = None,
     older_year_search: Optional[int] = None,
     dataset_id: Optional[uuid.UUID] = None,
 ) -> List[HARM_Rec_Age]:
     logger.debug(f"{fa.background}{fa.get} {__name__} {stack()[0][3]}()")
+    output_format = req.headers.get("Accept", "application/json")
     return harm_age.list_harm_ages(
         recent_year_search=recent_year_search,
         older_year_search=older_year_search,
-        dataset_id=dataset_id
+        dataset_id=dataset_id, 
+        output_format=output_format
     )
 
 # Get
