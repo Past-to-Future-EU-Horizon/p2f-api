@@ -53,7 +53,7 @@ tags_metadata_list = [
 app = FastAPI(
     title="Past to Future Dataset API",
     summary="APIs for the P2F team to share datasets and conform to a harmonized data model",
-    version="0.0.146",
+    version="0.0.147",
     openapi_tags=tags_metadata_list
 )
 
