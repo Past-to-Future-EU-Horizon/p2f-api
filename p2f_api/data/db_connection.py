@@ -16,11 +16,11 @@ from .p2f_decbase import baseSQL
 logger.debug(f"{fa.data} {__name__} P2F-API v0.0.145")
 
 p = pathlib.Path(os.getcwd())
-print(p)
+# print(p)
 
 logger.debug("LOADING dotenv")
 de = load_dotenv()
-print(de)
+# print(de)
 logger.debug("dotenv LOADED")
 
 PG_USER = os.getenv("PG_USER")
