@@ -157,7 +157,7 @@ test_token_requesttoken(port=p2f_container_port, email=p2f_admin_email)
 sleep(2)
 token_logs = get_logs_docker(p2f_api)
 p2f_admin_token = extract_token_json(logs=token_logs, email=p2f_admin_email)
-print(f"Admin token: {p2f_admin_token}")
+# print(f"Admin token: {p2f_admin_token}")
 result_print(email=p2f_admin_email, 
              test="VALID USER TOKEN", 
              success=is_token_valid(token=p2f_admin_token, email=p2f_admin_email))
@@ -167,7 +167,7 @@ test_token_requesttoken(port=p2f_container_port, email=consortium_user_email)
 sleep(2)
 token_logs = get_logs_docker(p2f_api)
 consortium_user_token = extract_token_json(logs=token_logs, email=consortium_user_email)
-print(f"Consortium user token: {consortium_user_token}")
+# print(f"Consortium user token: {consortium_user_token}")
 result_print(email=consortium_user_email, 
              test="VALID USER TOKEN", 
              success=is_token_valid(token=consortium_user_token, email=consortium_user_email))
@@ -176,7 +176,7 @@ test_token_requesttoken(port=p2f_container_port, email=unauthorized_user_email)
 sleep(2)
 token_logs = get_logs_docker(p2f_api)
 unauthorized_user_token = extract_token_json(logs=token_logs, email=unauthorized_user_email)
-print(f"Unauthorized user token: {unauthorized_user_token}")
+# print(f"Unauthorized user token: {unauthorized_user_token}")
 result_print(email=unauthorized_user_email, 
              test="INVALID USER TOKEN", 
              success=is_token_valid(token=unauthorized_user_token, email=unauthorized_user_email))

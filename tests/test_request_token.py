@@ -25,24 +25,26 @@ def extract_token_json(logs: str, email: str):
     token = None
     current_email = None
     for log_line in log_lines:
+        continue_line = True
         try:
             json_content = json.loads(log_line)
         except json.JSONDecodeError:
-            continue
-
-        message = json_content["message"]
-        if "Your token for the P2F Portal is below" in message:
-            message_lines = message.split("\n") # if this split doesn't work, try .split("\\n")
-            print(message_lines)
-            for message_line in message_lines:
-                if "To: " in message_line:
-                    current_email = message_line[4:]
-                    print(f"Current email: {current_email}")
-                if "Your token for the P2F Portal is below" in message_line and current_email == email:
-                    token_index = message_lines.index(message_line) + 1
-                    token = message_lines[token_index]
-                    print(f"Extracted token: {token}")
-        print(f"email: {email}")
-        print(f"Current email: {current_email}")                
+            continue_line = False
+        
+        if continue_line:
+            message = json_content["message"]
+            if "Your token for the P2F Portal is below" in message:
+                message_lines = message.split("\n") # if this split doesn't work, try .split("\\n")
+                print(message_lines)
+                for message_line in message_lines:
+                    if "To: " in message_line:
+                        current_email = message_line[4:]
+                        print(f"Current email: {current_email}")
+                    if "Your token for the P2F Portal is below" in message_line and current_email == email:
+                        token_index = message_lines.index(message_line) + 1
+                        token = message_lines[token_index]
+                        # print(f"Extracted token: {token}")
+        # print(f"email: {email}")
+        # print(f"Current email: {current_email}")                
             # find email
     return token
