@@ -4,7 +4,7 @@ from typing import Optional, List, Annotated
 from inspect import stack
 
 # Third Party Libraries
-from fastapi import Body, APIRouter, Depends
+from fastapi import Body, APIRouter, Request
 
 # Local libraries
 from p2f_api.apilogs import logger, fa
@@ -13,6 +13,7 @@ from .temp_accounts import combined_auth, api_token_annotation
 from p2f_pydantic.harm_location import HARM_Location
 from p2f_pydantic.harm_location import HARM_Bounding_Box
 from p2f_pydantic.temp_accounts import Temp_Account
+from web.response_models import json_and_table
 
 tag_name = "HARM Location"
 
@@ -36,9 +37,10 @@ HARM Locations have the following attributes:
 * location_age : The age in years of the location, for any modern dates use 0 for today. If you backcalculate 1M years, use 1000000"""}
 
 # List
-@router.get("/", operation_id="location-list")
+@router.get("/", operation_id="location-list", responses=json_and_table)
 def list_harm_data_records(
     auth: api_token_annotation,
+    request: Request,
     bounding_box: Optional[HARM_Bounding_Box] = None,
     location_name: Optional[str] = None,
     location_code: Optional[str] = None,
@@ -52,6 +54,7 @@ def list_harm_data_records(
     active_locations: Optional[bool] = None,
 ) -> List[HARM_Location]:
     logger.debug(f"{fa.web}{fa.delete} {__name__} {stack()[0][3]}()")
+    output_format = request.headers.get("Accept", "application/json")
     return harm_locations.list_harm_metadata_location(
         bounding_box=bounding_box,
         location_name=location_name,
@@ -64,6 +67,7 @@ def list_harm_data_records(
         datatype_id=datatype_id,
         record_hash=record_hash,
         active_locations=active_locations,
+        output_format=output_format
     )
 
 
