@@ -10,7 +10,7 @@ import docker
 from shared import consortium_user_email, p2f_admin_email, unauthorized_user_email
 from shared import result_print
 from shared import is_token_valid
-from test_request_token import test_token_requesttoken, extract_token
+from test_request_token import test_token_requesttoken, extract_token_json
 from test_datasets_token import insert_dataset_user, list_datasets_utility, get_dataset
 from test_upload_locations import insert_locations, get_all_inserted_locations
 from test_upload_datatypes import insert_datatypes, get_all_inserted_datatypes
@@ -105,7 +105,7 @@ p2f_api_image = p2f_api_image_ages[max(p2f_api_image_ages.keys())]
 
 p2f_api = client.containers.run(image=p2f_api_image,
                                 name=p2f_container_name,
-                                remove=True,
+                                # remove=True,
                                 detach=True,
                                 network=test_network.name, 
                                 ports={8084:p2f_container_port},
@@ -156,15 +156,18 @@ add_user = p2f_api.exec_run(["python", "adminutils/insert_addresses.py", "-i", c
 test_token_requesttoken(port=p2f_container_port, email=p2f_admin_email)
 sleep(2)
 token_logs = get_logs_docker(p2f_api)
-p2f_admin_token = extract_token(logs=token_logs, email=p2f_admin_email)
+p2f_admin_token = extract_token_json(logs=token_logs, email=p2f_admin_email)
+# print(f"Admin token: {p2f_admin_token}")
 result_print(email=p2f_admin_email, 
              test="VALID USER TOKEN", 
              success=is_token_valid(token=p2f_admin_token, email=p2f_admin_email))
+
 ## Consortium User
 test_token_requesttoken(port=p2f_container_port, email=consortium_user_email)
 sleep(2)
 token_logs = get_logs_docker(p2f_api)
-consortium_user_token = extract_token(logs=token_logs, email=consortium_user_email)
+consortium_user_token = extract_token_json(logs=token_logs, email=consortium_user_email)
+# print(f"Consortium user token: {consortium_user_token}")
 result_print(email=consortium_user_email, 
              test="VALID USER TOKEN", 
              success=is_token_valid(token=consortium_user_token, email=consortium_user_email))
@@ -172,7 +175,8 @@ result_print(email=consortium_user_email,
 test_token_requesttoken(port=p2f_container_port, email=unauthorized_user_email)
 sleep(2)
 token_logs = get_logs_docker(p2f_api)
-unauthorized_user_token = extract_token(logs=token_logs, email=unauthorized_user_email)
+unauthorized_user_token = extract_token_json(logs=token_logs, email=unauthorized_user_email)
+# print(f"Unauthorized user token: {unauthorized_user_token}")
 result_print(email=unauthorized_user_email, 
              test="INVALID USER TOKEN", 
              success=is_token_valid(token=unauthorized_user_token, email=unauthorized_user_email))

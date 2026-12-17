@@ -1,5 +1,12 @@
 import logging
 
+import json
+import sys
+from datetime import datetime, timezone
+from email import policy
+from email.parser import Parser
+from email.utils import getaddresses
+
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
@@ -25,3 +32,43 @@ class FA:  # function annotations
         self.other = "⭕"
 
 fa = FA()
+
+class JsonLinesFormatter(logging.Formatter):
+    def __init__(self):
+        super().__init__()
+        self.standard_fields = set(
+            logging.makeLogRecord({}).__dict__
+        ) | {"message", "asctime"}
+
+    def format(self, record):
+        event = {
+            "timestamp": datetime.fromtimestamp(
+                record.created, tz=timezone.utc
+            ).isoformat(),
+            "level": record.levelname,
+            "logger": record.name,
+            "message": record.getMessage(),
+        }
+
+        event.update({
+            key: value
+            for key, value in record.__dict__.items()
+            if key not in self.standard_fields
+        })
+
+        if record.exc_info:
+            event["exception"] = self.formatException(record.exc_info)
+
+        return json.dumps(event, default=str, ensure_ascii=False)
+
+console_handler = logging.StreamHandler(sys.stdout)
+console_handler.setFormatter(JsonLinesFormatter())
+
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    handlers=[console_handler],
+    force=True,
+)
+
+logger = logging.getLogger(__name__)

@@ -37,7 +37,7 @@ api_token = APIKeyHeader(name="x-p2f-token")
 api_email = Header(alias="x-p2f-email")
 
 @router.post("/request")
-def request_token(request_token: Temp_Account,
+async def request_token(request_token: Temp_Account,
                   background_task: BackgroundTasks) -> JSONResponse:
     """Endpoint to request a token for use with the Past 2 Future API.
 
