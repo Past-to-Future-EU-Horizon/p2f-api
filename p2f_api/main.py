@@ -104,7 +104,10 @@ def redirect_to_docs():
     return RedirectResponse(url="/docs")
 
 # Debugging features
-P2F_DDL = bool(os.getenv("P2F_DDL", default=False))
+P2F_DDL = False
+P2F_DDL_TEXT = os.getenv("P2F_DDL", default="False")
+if P2F_DDL_TEXT == "True":
+    P2F_DDL = True
 if P2F_DDL:
     app.include_router(export_clean_ddl.router)
 
