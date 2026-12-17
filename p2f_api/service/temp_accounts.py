@@ -38,7 +38,6 @@ P2F_EMAIL_SA_PASSWORD = os.getenv("P2F_EMAIL_SA_PASSWORD")
 P2F_EMAIL_SA_PORT = int(os.getenv("P2F_EMAIL_SA_PORT", default=587))
 P2F_EMAIL_SA_SERVER = os.getenv("P2F_EMAIL_SA_SERVER")
 P2F_EMAIL_ADDRESS = os.getenv("P2F_EMAIL_ADDRESS")
-# P2F_EMAIL_IP_CIDR = ipaddress.ip_network(os.getenv("P2F_EMAIL_IP_CIDR"), strict=False)
 P2F_EMAIL_IP_ACTIVE = bool(os.getenv("P2F_EMAIL_IP_ACTIVE", default=False))
 P2F_ADMIN_EMAIL_ADDRESS = os.getenv("P2F_ADMIN_EMAIL_ADDRESS")
 P2F_SALT = os.getenv("P2F_SALT", default=token_urlsafe(256))
@@ -157,46 +156,6 @@ def send_email(message: MIMEMultipart,
         logger.debug(f"Email sending encountered an error: {E}")
         logger.debug(traceback.format_exc())
     return status
-
-# def check_host_ip() -> bool:
-#     """Check the IP address of the host so we don't accidentally try to send an email from outside our requested IP range.
-
-#     :return: bool
-#     :rtype: bool
-#     """
-#     logger.debug(f"{fa.background}{fa.service} {__name__} {stack()[0][3]}()")
-#     status = False
-#     try:
-#         IPADDRS = []
-#         ipaddrs = run(["ip", "-4", "-brief", "-json", "a"], capture_output=True)
-#         ipaddrs = json.loads(ipaddrs.stdout.decode("utf8"))
-#         for ip_rec in ipaddrs:
-#             if ip_rec["ifname"] not in ["lo"]:
-#                 if len(ip_rec["addr_info"]) == 1:
-#                     IPADDRS.append(ip_rec["addr_info"][0]["local"])
-#                     if (
-#                         ipaddress.ip_address(ip_rec["addr_info"][0]["local"])
-#                         in P2F_EMAIL_IP_CIDR
-#                     ):
-#                         status = True
-#                 if len(ip_rec["addr_info"]) > 1:
-#                     # prefixed = {prefix: addr for prefix, addr in } This could probably be comprehensioned
-#                     prefixed = {}
-#                     for addr_rec in ip_rec["addr_info"]:
-#                         prefixed[addr_rec["prefixlen"]] = addr_rec["local"]
-#                     IPADDRS.append(prefixed[min(list(prefixed.keys()))])
-#                     if (
-#                         ipaddress.ip_address(prefixed[min(list(prefixed.keys()))])
-#                         in P2F_EMAIL_IP_CIDR
-#                     ):
-#                         status = True
-#     except Exception as e:
-#         logger.debug(f"{stack()[0][3]}() experienced an error: {e}")
-#     if P2F_TOKEN_DEBUG:
-#         logger.debug(f"{stack()[0][3]}() evaluated {IPADDRS}")
-#         logger.debug(f"{stack()[0][3]}() returning {status}")
-#     return status
-
 
 def send_email_information(email: EmailStr, generated_token: str, expiration: datetime):
     logger.debug(f"{fa.background}{fa.service} {__name__} {stack()[0][3]}()")

@@ -33,33 +33,12 @@ class FA:  # function annotations
 
 fa = FA()
 
-class RecipientFilter(logging.Filter):
-    def __init__(self, email_address):
-        self.email_address = email_address
-
-    def filter(self, record):
-        message = record.getMessage()
-        return JsonLinesFormatter.is_message_for_email(message, self.email_address)
-
 class JsonLinesFormatter(logging.Formatter):
     def __init__(self):
         super().__init__()
         self.standard_fields = set(
             logging.makeLogRecord({}).__dict__
         ) | {"message", "asctime"}
-
-    @staticmethod
-    def is_message_for_email(message, email_address):
-        parsed_message = Parser(policy=policy.default).parsestr(message)
-
-        recipients = getaddresses(
-            parsed_message.get_all("To", [])
-        )
-
-        return any(
-            address.casefold() == email_address.casefold()
-            for _, address in recipients
-        )
 
     def format(self, record):
         event = {

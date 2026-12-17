@@ -11,9 +11,6 @@ from data.db_connection import engine
 
 mimes = Literal["text/csv", "application/json", "application/vnd.apache.parquet"]
 
-
-
-
 def strip_fk(column_name: str) -> str:
     logger.debug(f"{fa.service}{fa.other} {stack()[0][3]}()")
     if column_name[:3] == "fk_":
